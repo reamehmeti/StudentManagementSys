@@ -1,0 +1,82 @@
+﻿@model StudentManagementSys.Models.Student
+
+@{
+    ViewBag.Title = "StudentProfile";
+    Layout = "~/Views/Shared/_StudentLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-4 col-xl-12">
+            <br /><br />
+            <div class="card">
+                <div class="card-body" style="margin-left:3%; margin-top:1%">
+                    <div class="media align-items-center mb-4">
+                        <img class="mr-3" src="data:image;base64,@System.Convert.ToBase64String(ViewBag.CurrentUser.UserPhoto)" width="80" height="80" alt="" style="border-radius: 100px">
+                        <div class="media-body">
+                            <h3 class="mb-0">@Model.FirstName @Model.LastName</h3>
+                            <p class="text-muted mb-0">Student</p>
+                        </div>
+                    </div>
+                    <br />
+                    <div class="row mb-5">
+                        <div class="col">
+                            <p class="text-muted" style="font-size: 16px">General</p><hr style="width:90%" />
+                            <div class="row">
+                                <div class="col">
+                                    <ul>
+                                        <li class="mb-2"><strong class="text-dark mr-4 text-center">First Name</strong></li>
+                                        <li class="mb-2"><strong class="text-dark mr-4 text-center">Last Name</strong></li>
+                                        <li class="mb-2"><strong class="text-dark mr-4 text-center">Gender</strong></li>
+                                        <li class="mb-2"><strong class="text-dark mr-4 text-center">Birthdate</strong></li>
+                                        <li class="mb-2"><strong class="text-dark mr-4 text-center">Address</strong></li>
+                                        <li class="mb-2"><strong class="text-dark mr-4 text-center">Private Email</strong></li>
+                                    </ul>
+                                </div>
+                                <div class="col-sm-9">
+                                    <ul>
+                                        <li class="mb-2"><span>@Model.FirstName</span></li>
+                                        <li class="mb-2"><span>@Model.LastName</span></li>
+                                        <li class="mb-2">
+                                            @if (Model.Gender == "F")
+                                            {<span>Female</span> }
+                                            else
+                                            {<span>Male</span>}
+                                        </li>
+                                        <li class="mb-2">@Model.Birthdate.ToString("MMMM") @Model.Birthdate.Day, @Model.Birthdate.Year</li>
+                                        <li class="mb-2"><span>@Model.Address</span></li>
+                                        <li class="mb-2">@Model.PrivateEmail</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <p class="text-muted" style="font-size: 16px">Study info</p><hr style="width:90%" />
+                            <div class="row">
+                                <div class="col">
+                                    <ul>
+                                        <li class="mb-2"><strong class="text-dark mr-4 text-center">StudentID</strong></li>
+                                        <li class="mb-2"><strong class="text-dark mr-4 text-center">Email</strong></li>
+                                        <li class="mb-2"><strong class="text-dark mr-4 text-center">Enrolled</strong></li>
+                                        <li class="mb-2"><strong class="text-dark mr-4 text-center">Tuition Fee</strong></li>
+                                        <li class="mb-2"><strong class="text-dark mr-4 text-center">Password</strong></li>
+                                    </ul>
+                                </div>
+                                <div class="col-sm-9">
+                                    <ul>
+                                        <li class="mb-2"><span>@Model.StudentId</span></li>
+                                        <li class="mb-2"><span>@ViewBag.CurrentUser.Email</span></li>
+                                        <li class="mb-2"><span>@Model.EnrollmentDate.ToString("MMMM") @Model.EnrollmentDate.Day, @Model.EnrollmentDate.Year</span></li>
+                                        <li class="mb-2"><span>@Model.TuitionFee€</span></li>
+                                        <li class="mb-2"><span>***********</span></li>
+                                        <li class="mb-2"><a href="@Url.Action("ChangePassword","Manage")" class="btn gradient-1 card-title" style="width:130px; font-size:11.6px; border-radius:100px" onmouseover="this.style.opacity = '0.7'" onmouseout="this.style.opacity = '1'">Change Password</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

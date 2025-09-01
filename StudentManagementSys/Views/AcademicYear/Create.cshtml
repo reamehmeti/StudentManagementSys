@@ -1,0 +1,54 @@
+﻿@model StudentManagementSys.Models.AcademicYear
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="row page-titles mx-0">
+    <div class="col p-md-0">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">Academic Years</li>
+            <li class="breadcrumb-item active">Create</li>
+        </ol>
+    </div>
+</div>
+<div class="row mx-5">
+    <a href=@Url.Action("List","AcademicYear") style="color: #7571f9; font-size:16px">Back to List</a>
+</div>
+<!-- row -->
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Academic Year Form</h4>
+                    <br />
+                    <div class="basic-form">
+                        @using (Html.BeginForm("Create", "AcademicYear", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.StartDate)
+                                @Html.EditorFor(model => model.StartDate, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.StartDate, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.EndDate)
+                                @Html.EditorFor(model => model.EndDate, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.EndDate, "", new { @class = "text-danger" })
+                            </div>
+                            <input type="submit" value="Submit" class="btn btn-primary" />
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    document.getElementById("navAcademicYears").classList.add('active');
+    document.getElementById("hm").href = "https://www.yumpu.com/xx/document/read/66232046/doracaku/17";
+</script>

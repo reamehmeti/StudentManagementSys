@@ -1,0 +1,125 @@
+﻿@model List<StudentManagementSys.Models.Attendance>
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_TeacherLayout.cshtml";
+}
+
+<div class="row page-titles mx-0">
+    <div class="col p-md-0">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">Attendance</li>
+            <li class="breadcrumb-item active">Create</li>
+        </ol>
+    </div>
+</div>
+<div class="row mx-5">
+    <a href=@Url.Action("Classes", "Attendance") style="color: #7571f9; font-size:16px">Back to List</a>
+</div>
+<!-- row -->
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">All Students</h4><br />
+                    <label style="float:right;margin-right:3%">Search:<input type="text" id="myInput" onkeyup="myFunction()" placeholder="" style="border:none; margin-left:15px; color: #495057; font-size:0.76563rem"></label>
+                    <div class="table-responsive">
+                        @using (Html.BeginForm("Create", "Attendance", FormMethod.Post))
+                        {
+                        <table class="table table-striped" id="myTable">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Status</th>
+                                    <th>Comment</th>
+                                </tr>
+                            </thead>
+                            @if (Model != null && Model.Count > 0)
+                            {
+                                int j = 0;
+                                foreach (var i in Model)
+                                {
+                                    <tr>
+                                        <td style="display:none">@Html.TextBoxFor(a => a[j].ClassId, new { @Value = i.ClassId })</td>
+                                        <td style="display:none">@Html.TextBoxFor(a => a[j].StudentId, new { @Value = i.StudentId })</td>
+                                        <td>@Html.DisplayFor(a => a[j].Student)</td>
+                                        <td>@Html.DropDownListFor(a => a[j].IsPresent, (SelectList)ViewBag.Status, new { @class = "badge badge-light", @id = "ddlist", @onchange = "javascript:handleChangeFunction(this)", @val = i.IsPresent })</td>
+                                        <td>@Html.TextBoxFor(a => a[j].Comment, new { placeholder = "Type comment here...", style = "border: none; background: none; width: 100%", @Value = i.Comment })</td>
+                                    </tr>
+                                    j++;
+                                }
+                            }
+                        </table><br />
+                            <input type="submit" value="Save changes" class="btn btn-primary" style="font-size:13px" />
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    document.getElementById("navAttendance").classList.add('active');
+    var dropdowns = document.querySelectorAll('#ddlist');
+
+    for (var i = 0; i < dropdowns.length; i++) {
+        var val = dropdowns[i].getAttribute('val');
+        if (val == '-1') { dropdowns[i].selectedIndex = 0 }
+        if (val == '1') { dropdowns[i].selectedIndex = 1 }
+        if (val == '0') { dropdowns[i].selectedIndex = 2 }
+        if (dropdowns[i].selectedIndex == 0) {
+            dropdowns[i].className = "badge badge-light";
+        }
+        if (dropdowns[i].selectedIndex == 1) {
+            dropdowns[i].className = "badge badge-success";
+        }
+        if (dropdowns[i].selectedIndex == 2) {
+            dropdowns[i].className = "badge badge-danger";
+        }
+
+        dropdowns[i].style.border = 0;
+        dropdowns[i].style.fontSize = "12px";
+        dropdowns[i].style.textAlign = "left";
+        for (var j = 0; j < dropdowns[i].options.length; j++) {
+            dropdowns[i].options[j].style.background = "white";
+            dropdowns[i].options[j].style.color = "black";
+        }
+    }
+
+    function handleChangeFunction(obj) {
+        if (obj.selectedIndex == 0) {
+            obj.className = "badge badge-light";
+        }
+        if (obj.selectedIndex == 1) {
+            obj.className = "badge badge-success";
+        }
+        if (obj.selectedIndex == 2) {
+            obj.className = "badge badge-danger";
+        }
+    }
+
+    function myFunction() {
+        // Declare variables
+        var input, filter, table, tr, td, i, txtValue;
+        input = document.getElementById("myInput");
+        filter = input.value.toUpperCase();
+        table = document.getElementById("myTable");
+        tr = table.getElementsByTagName("tr");
+
+        // Loop through all table rows, and hide those who don't match the search query
+        for (i = 0; i < tr.length; i++) {
+            td = tr[i].getElementsByTagName("td")[2];
+            if (td) {
+                txtValue = td.textContent || td.innerText;
+                if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                    tr[i].style.display = "";
+                } else {
+                    tr[i].style.display = "none";
+                }
+            }
+        }
+    }
+</script>

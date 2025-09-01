@@ -1,0 +1,101 @@
+﻿@model StudentManagementSys.Models.Teacher
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="row page-titles mx-0">
+    <div class="col p-md-0">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">Teachers</li>
+            <li class="breadcrumb-item active">Create</li>
+        </ol>
+    </div>
+</div>
+<div class="row mx-5">
+    <a href=@Url.Action("List","Teacher") style="color: #7571f9; font-size:16px">Back to List</a>
+</div>
+<!-- row -->
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Teacher Form</h4>
+                    <br />
+                    <div class="basic-form">
+                        @using (Html.BeginForm("Create", "Teacher", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    @Html.LabelFor(model => model.TeacherId)
+                                    @Html.EditorFor(model => model.TeacherId, new { htmlAttributes = new { @class = "form-control" } })
+                                    @Html.ValidationMessageFor(model => model.TeacherId, "", new { @class = "text-danger" })
+                                </div>
+                                <div class="form-group col-md-6">
+                                    @Html.LabelFor(model => model.UserId)
+                                    @Html.DropDownListFor(model => model.UserId, (SelectList)ViewBag.Users, " -- Select Account --", new { @class = "form-control", @id = "ddlist" })
+                                    @Html.ValidationMessageFor(model => model.UserId, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    @Html.LabelFor(model => model.FirstName)
+                                    @Html.EditorFor(model => model.FirstName, new { htmlAttributes = new { @class = "form-control" } })
+                                    @Html.ValidationMessageFor(model => model.FirstName, "", new { @class = "text-danger" })
+                                </div>
+                                <div class="form-group col-md-6">
+                                    @Html.LabelFor(model => model.LastName)
+                                    @Html.EditorFor(model => model.LastName, new { htmlAttributes = new { @class = "form-control" } })
+                                    @Html.ValidationMessageFor(model => model.LastName, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    @Html.LabelFor(model => model.Gender)
+                                    @Html.DropDownListFor(model => model.Gender, (SelectList)ViewBag.Genders, " -- Select Gender --", new { @class = "form-control", @id = "ddlist2" })
+                                    @Html.ValidationMessageFor(model => model.Gender, "", new { @class = "text-danger" })
+                                </div>
+                                <div class="form-group col-md-6">
+                                    @Html.LabelFor(model => model.Birthdate)
+                                    @Html.EditorFor(model => model.Birthdate, new { htmlAttributes = new { @class = "form-control" } })
+                                    @Html.ValidationMessageFor(model => model.Birthdate, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    @Html.LabelFor(model => model.JoinDate)
+                                    @Html.EditorFor(model => model.JoinDate, new { htmlAttributes = new { @class = "form-control" } })
+                                    @Html.ValidationMessageFor(model => model.JoinDate, "", new { @class = "text-danger" })
+                                </div>
+                                <div class="form-group col-md-6">
+                                    @Html.LabelFor(model => model.Salary)
+                                    @Html.EditorFor(model => model.Salary, new { htmlAttributes = new { @class = "form-control", @type = "number", @step = "any" } })
+                                    @Html.ValidationMessageFor(model => model.Salary, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    @Html.LabelFor(model => model.PrivateEmail)
+                                    @Html.EditorFor(model => model.PrivateEmail, new { htmlAttributes = new { @class = "form-control" } })
+                                    @Html.ValidationMessageFor(model => model.PrivateEmail, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <input type="submit" value="Submit" class="btn btn-primary" />
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    document.getElementById("navTeachers").classList.add('active');
+    document.getElementById("ddlist").options[0].disabled = true;
+    document.getElementById("ddlist2").options[0].disabled = true;
+    document.getElementById("hm").href = "https://www.yumpu.com/xx/document/read/66232046/doracaku/14";
+</script>

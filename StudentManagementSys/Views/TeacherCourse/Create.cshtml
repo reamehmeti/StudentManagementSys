@@ -1,0 +1,63 @@
+﻿@model StudentManagementSys.Models.TeacherCourse
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="row page-titles mx-0">
+    <div class="col p-md-0">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">Assign Teachers</li>
+            <li class="breadcrumb-item active">Create</li>
+        </ol>
+    </div>
+</div>
+<div class="row mx-5">
+    <a href=@Url.Action("List","TeacherCourse") style="color: #7571f9; font-size:16px">Back to List</a>
+</div>
+<!-- row -->
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Teacher-Course Form</h4>
+                    <br />
+                    <div class="basic-form">
+                        @using (Html.BeginForm("Create", "TeacherCourse", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+                            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.TeacherId)
+                                @Html.DropDownListFor(model => model.TeacherId, (SelectList)ViewBag.Teachers, " -- Select Teacher --", new { @class = "form-control", @id = "ddlist" })
+                                @Html.ValidationMessageFor(model => model.TeacherId, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.CourseId)
+                                @Html.DropDownListFor(model => model.CourseId, (SelectList)ViewBag.Courses, " -- Select Course --", new { @class = "form-control", @id = "ddlist2" })
+                                @Html.ValidationMessageFor(model => model.CourseId, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Academic_YearId)
+                                @Html.DropDownListFor(model => model.Academic_YearId, (SelectList)ViewBag.AcademicYears, " -- Select Academic Year --", new { @class = "form-control", @id = "ddlist3" })
+                                @Html.ValidationMessageFor(model => model.Academic_YearId, "", new { @class = "text-danger" })
+                            </div>
+                            <input type="submit" value="Submit" class="btn btn-primary" />
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    document.getElementById("navTeacherCourse").classList.add('active');
+    document.getElementById("ddlist").options[0].disabled = true;
+    document.getElementById("ddlist2").options[0].disabled = true;
+    document.getElementById("ddlist3").options[0].disabled = true;
+    document.getElementById("hm").href = "https://www.yumpu.com/xx/document/read/66232046/doracaku/19";
+</script>

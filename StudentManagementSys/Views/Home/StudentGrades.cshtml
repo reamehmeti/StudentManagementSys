@@ -1,0 +1,72 @@
+﻿
+@{
+    ViewBag.Title = "StudentGrades";
+    Layout = "~/Views/Shared/_StudentLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <br /><br />
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">My Grades</h4><br /><br />
+                    <div class="table-responsive">
+                        <table class="table table-bordered border-top">
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Name</th>
+                                    <th class="text-center">Attendance</th>
+                                    <th class="text-center">Type</th>
+                                    <th class="text-center">ECTS</th>
+                                    <th class="text-center">Grade</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            @foreach (System.Data.DataRow dr in ViewBag.Data.Rows)
+                            {
+                                <tr>
+                                    <td>
+                                        @dr["Code"]
+                                    </td>
+                                    <td>
+                                        @dr["Name"]
+                                    </td>
+                                    @if (int.Parse(dr["Total"].ToString()) != 0)
+                                    {
+                                        <td class="text-center">@decimal.ToInt32(decimal.Multiply(decimal.Divide(decimal.Parse(dr["Present"].ToString()), decimal.Parse(dr["Total"].ToString())), 100))%</td>
+                                    }
+                                    else { <td class="text-center"></td>}
+                                    <td class="text-center">
+                                        @dr["Type"]
+                                    </td>
+                                    <td class="text-center">
+                                        @dr["Credits"]
+                                    </td>
+                                    <td class="text-center">
+                                        @dr["Grade"]
+                                    </td>
+                                    <td>
+                                        @dr["Date"]
+                                    </td>
+                                </tr>
+                            }
+                            <tfoot>
+                                <tr>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th class="text-center">@ViewBag.Credits</th>
+                                    <th class="text-center">@ViewBag.Average</th>
+                                    <th></th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
